@@ -1,6 +1,7 @@
 {
   "name": "belagio-styles-lib",
   "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Reusable TypeScript UI component library built for internal projects, featuring iOS-inspired minimalist design.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -19,7 +20,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES"
   ],
   "scripts": {
     "dev": "vite",
