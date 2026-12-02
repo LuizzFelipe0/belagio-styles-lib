@@ -24,6 +24,18 @@ export const semanticColors = {
   onError: `var(--belagio-color-on-error, ${colors.textOnColor})`,
   info: `var(--belagio-color-info, ${colors.blue})`,
   onInfo: `var(--belagio-color-on-info, ${colors.textOnColor})`,
+  neutralSurface: 'var(--belagio-color-neutral-surface, #f2f2f7)',
+  neutralText: 'var(--belagio-color-neutral-text, #3c3c43)',
+  primarySurface: 'var(--belagio-color-primary-surface, #edf2ff)',
+  primaryText: 'var(--belagio-color-primary-text, #2147a1)',
+  successSurface: 'var(--belagio-color-success-surface, #eaf8ef)',
+  successText: 'var(--belagio-color-success-text, #0b5b32)',
+  warningSurface: 'var(--belagio-color-warning-surface, #fff4dc)',
+  warningText: 'var(--belagio-color-warning-text, #805200)',
+  errorSurface: 'var(--belagio-color-error-surface, #fdecec)',
+  errorText: 'var(--belagio-color-error-text, #8c1c13)',
+  infoSurface: 'var(--belagio-color-info-surface, #eef3ff)',
+  infoText: 'var(--belagio-color-info-text, #2147a1)',
 } as const
 
 export type SemanticColorToken = keyof typeof semanticColors

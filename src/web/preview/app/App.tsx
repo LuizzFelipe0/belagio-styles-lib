@@ -6,6 +6,7 @@ import { Button, DeleteButton, UpdateButton, AddButton } from '../../components/
 import { InfoButton } from '../../components/InfoButton'
 import { Input, SearchInput, PasswordInput, EmailInput } from '../../components/Input'
 import { Card } from '../../components/Card'
+import { Badge } from '../../components/Badge'
 import { Checkbox } from '../../components/Checkbox'
 import { DropdownCheckbox } from '../../components/DropdownCheckbox'
 import { Header } from '../../components/Header'
@@ -47,6 +48,7 @@ export default function App() {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [previewStep, setPreviewStep] = useState(0)
+  const [selectedOption, setSelectedOption] = useState('basic')
   const [showWarning, setShowWarning] = useState(true)
 
   return (
@@ -91,6 +93,21 @@ export default function App() {
           <Drawer open={drawerOpen} title="Filters" description="Refine this example." onClose={() => setDrawerOpen(false)} footer={<Button onClick={() => setDrawerOpen(false)}>Apply</Button>}>
             <Checkbox label="Include completed items" />
           </Drawer>
+        </Section>
+        <Section title="Reusable compositions">
+          <Group label="Semantic badges and selectable options">
+            <Badge tone="success">Ready</Badge>{' '}<Badge tone="warning" size="sm">Pending</Badge>{' '}<Badge tone="error" variant="solid">Failed</Badge>
+            <div style={{ display: 'flex', gap: 16, marginTop: 16 }}>
+              {['basic', 'extended'].map(option => <label key={option} style={{ flex: 1 }}>
+                <Card hasHeader title={option === 'basic' ? 'Basic' : 'Extended'} style={{ border: selectedOption === option ? '2px solid var(--belagio-color-primary, #305CDE)' : undefined }}>
+                  <input type="radio" name="preview-option" value={option} checked={selectedOption === option} onChange={() => setSelectedOption(option)} /> {option}
+                </Card>
+              </label>)}
+            </div>
+          </Group>
+          <Group label="Summary metric composed from Card">
+            <Card hasHeader title="Total records"><strong>12,480</strong><p>Updated just now</p></Card>
+          </Group>
         </Section>
         <p style={layout.subtitle}>Typescript Styles Library · Montserrat Bold · CSS-in-JS</p>
 

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import { Modal, Text } from 'react-native'
 import {
-  AddButton, Alert, DeleteButton, Dialog, Drawer, EmailInput, EmptyState, Footer,
+  AddButton, Alert, Badge, DeleteButton, Dialog, Drawer, EmailInput, EmptyState, Footer,
   FormField, Header, InfoButton, Input, PasswordInput, Progress, SearchInput,
   ServiceDocument, Sidebar, Stepper, Table, UpdateButton,
 } from '../index'
@@ -39,6 +39,13 @@ it('navigates available native steps and closes a lateral drawer', () => {
   expect(change).toHaveBeenCalledTimes(1)
   fireEvent.press(screen.getByTestId('dialog-backdrop'))
   expect(close).toHaveBeenCalledTimes(1)
+})
+
+it('renders a semantic native badge without status announcements', () => {
+  render(<Badge tone="warning" icon="!">Pending</Badge>)
+  expect(screen.getByText('Pending')).toBeOnTheScreen()
+  expect(screen.getByText('!')).toBeOnTheScreen()
+  expect(screen.getByText('Pending')).not.toHaveProp('accessibilityLiveRegion')
 })
 
 it('opens information on touch and dismisses an alert', () => {

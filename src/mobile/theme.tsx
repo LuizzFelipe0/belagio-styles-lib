@@ -25,6 +25,18 @@ const defaultColors = {
   info: colors.blue,
   onInfo: colors.textOnColor,
   onWarning: colors.textPrimary,
+  neutralSurface: '#f2f2f7',
+  neutralText: '#3c3c43',
+  primarySurface: '#edf2ff',
+  primaryText: '#2147a1',
+  successSurface: '#eaf8ef',
+  successText: '#0b5b32',
+  warningSurface: '#fff4dc',
+  warningText: '#805200',
+  errorSurface: '#fdecec',
+  errorText: '#8c1c13',
+  infoSurface: '#eef3ff',
+  infoText: '#2147a1',
 }
 
 type ThemeColors = Record<keyof typeof defaultColors, string>

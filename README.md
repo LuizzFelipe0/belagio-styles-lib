@@ -143,6 +143,8 @@ Web themes use scoped CSS variables on an ancestor. The default palette remains 
 
 `Stepper` stays informational until `onStepChange` is supplied. In interactive mode, individual `disabled` steps and the overall `disabled` prop block navigation; route changes remain the consumer's responsibility. `Drawer` composes Dialog's modal focus and dismissal behavior in a left or right panel, with controlled `open`, title, body and footer. It closes on backdrop interaction by default. Sidebar remains persistent navigation.
 
+`Badge` offers neutral, primary, success, warning, error and info tones with subtle/solid presentation. It does not announce status automatically. For exclusive selectable cards, compose a native radio input with a noninteractive Card; for summary metrics, compose Card with a value and supporting content. The preview includes both patterns. This avoids new stateful components until more consumers demonstrate a shared contract.
+
 ## Development
 
 ### Source layout

@@ -45,3 +45,15 @@ The implementation sequence is theme/contracts, forms/feedback, navigation/overl
 **Review findings and corrections.** The independent review caught a completed-step marker regression (`✓` changed to `V`) and a Web Drawer `maxHeight` prop that was accepted but ignored. The marker is restored with a default-mode regression test; Drawer omits the incompatible height prop because the panel intentionally spans the viewport.
 
 **Validation and decision.** Interaction and disabled-step tests cover the controlled contract; Drawer tests cover placement and backdrop/content distinction. Approve with follow-up for visual/browser and native device checks.
+
+## Reusable compositions assessment
+
+**Badge.** A small semantic label belongs in the library because several consumer status surfaces share tone and contrast requirements. It has no domain-specific status enumeration or automatic live region. Web uses a native span and mobile uses View/Text composition. Both use semantic theme colors.
+
+**SelectableCard.** No independent component was added. A noninteractive Card wrapped by a native radio label gives exclusive selection, native form participation and keyboard behavior without confusing selection with navigation. The preview demonstrates this. A future component would need explicit radio/checkbox modes, group contracts, selected and disabled states, and a second consumer with the same layout before its maintenance cost is justified.
+
+**StatCard.** The evolved Card already accepts a header and arbitrary content. The preview composes a label, numeric value and supporting description. Formatting and calculations stay with consumers. No new export is needed.
+
+**TreeView.** Disk-Ressurect's RecoveryTree ties catalog identity, lazy folder loading, folder selection, preview actions, and a virtual window to a fixed 36px row layout. Generic primitives might eventually include controlled expansion/selection, ARIA tree levels and positions, roving focus, keyboard navigation and optional virtualization integration. A production TreeView would require a provider-independent node contract, performance budgets near one million nodes, tests for lazy loading/focus, and another consumer. The current extraction would carry domain behavior and a large maintenance burden, so it remains a design proposal. No virtualization dependency was added.
+
+**Review and validation.** Review found that a primitive native Badge icon could be rendered directly under View and fail at runtime. It is now wrapped in Content and covered by a string-icon test. The final phase run passed 77 Web tests and 21 React Native component tests, typecheck and build. Decision: approve with follow-up for device rendering and visual contrast checks. The independent reviewer could not complete a final pass after reporting this finding, so this decision also relies on the local diff review and automated validation.

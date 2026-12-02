@@ -1,6 +1,8 @@
 // Components
 export type { ButtonProps } from './components/Button'
 export { AddButton, Button, DeleteButton, UpdateButton } from './components/Button'
+export type { BadgeProps, BadgeTone } from './components/Badge'
+export { Badge } from './components/Badge'
 
 export type { InfoButtonProps } from './components/InfoButton'
 export { InfoButton } from './components/InfoButton'
