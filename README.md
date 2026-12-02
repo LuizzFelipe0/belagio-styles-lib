@@ -145,6 +145,8 @@ Web themes use scoped CSS variables on an ancestor. The default palette remains 
 
 `Badge` offers neutral, primary, success, warning, error and info tones with subtle/solid presentation. It does not announce status automatically. For exclusive selectable cards, compose a native radio input with a noninteractive Card; for summary metrics, compose Card with a value and supporting content. The preview includes both patterns. This avoids new stateful components until more consumers demonstrate a shared contract.
 
+The repository's `docs/design-system-evolution.md` records the reviewed decisions, and `docs/consumer-migration.md` describes the future Disk-Ressurect integration plan. Browser visual checks and React Native device checks remain necessary before release.
+
 ## Development
 
 ### Source layout
