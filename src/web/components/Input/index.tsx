@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from 'react'
+import React, { forwardRef, useId, useState } from 'react'
 import type { ComponentSize as InputSize } from '../../../shared/component-types'
 import { getInputStyle, inputStyles } from './styles'
 
@@ -30,11 +30,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({
 }, ref) {
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
+  const generatedId = useId()
+  const controlId = inputProps.id ?? (label ? `input-${generatedId}` : undefined)
   return (
     <div style={inputStyles.wrapper}>
-      {label && <label htmlFor={inputProps.id} style={inputStyles.label}>{label}</label>}
+      {label && <label htmlFor={controlId} style={inputStyles.label}>{label}</label>}
       <input
         {...inputProps}
+        id={controlId}
         ref={ref}
         type={type}
         value={value}

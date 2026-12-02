@@ -34,7 +34,33 @@ describe('Card', () => {
     expect(card).toHaveAttribute('tabindex', '0')
     fireEvent.click(card)
     fireEvent.keyDown(card, { key: 'Enter' })
-    expect(onClick).toHaveBeenCalledTimes(2)
+    fireEvent.keyDown(card, { key: ' ' })
+    fireEvent.keyUp(card, { key: ' ' })
+    expect(onClick).toHaveBeenCalledTimes(3)
+  })
+
+  it('forwards styling and attributes and composes header and footer', () => {
+    render(<Card hasHeader title={<strong>Summary</strong>} description={<em>Details</em>} headerActions={<span>Actions</span>} footer={<span>Footer</span>} className="custom-card" data-testid="summary" style={{ padding: 8 }} />)
+    const card = screen.getByTestId('summary')
+    expect(card).toHaveClass('custom-card')
+    expect(card).toHaveStyle({ padding: '8px' })
+    expect(screen.getByText('Summary')).toBeInTheDocument()
+    expect(screen.getByText('Actions')).toBeInTheDocument()
+    expect(screen.getByText('Footer')).toBeInTheDocument()
+  })
+
+  it('keeps action slots outside the clickable card region', () => {
+    const open = vi.fn()
+    const action = vi.fn()
+    render(<Card title="Summary" onClick={open} headerActions={<button onClick={action}>Action</button>} />)
+    const button = screen.getByRole('button', { name: 'Action' })
+    fireEvent.click(button)
+    expect(action).toHaveBeenCalledOnce()
+    expect(open).not.toHaveBeenCalled()
+    const cardAction = screen.getByRole('button', { name: 'Summary' })
+    expect(cardAction).not.toContainElement(button)
+    fireEvent.click(cardAction)
+    expect(open).toHaveBeenCalledOnce()
   })
 
   it('does not activate or expose a button role when disabled', () => {

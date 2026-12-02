@@ -1,5 +1,5 @@
 import type React from 'react'
-import { tokens } from '../../tokens'
+import { semanticColors, tokens } from '../../tokens'
 
 import type { ComponentSize as CardSize, CardVariant } from '../../../shared/component-types'
 
@@ -7,7 +7,7 @@ export const cardStyles = {
 
   base: {
     fontFamily:      tokens.typography.fontFamily,
-    backgroundColor: tokens.colors.surface,
+    backgroundColor: semanticColors.surface,
     borderRadius:    tokens.spacing.radiusLg,
     transition:      'box-shadow 0.2s ease, transform 0.2s ease',
     width:           '100%',
@@ -23,7 +23,7 @@ export const cardStyles = {
   variants: {
     flat: {
       boxShadow: 'none',
-      border:    `1px solid ${tokens.colors.separator}`,
+      border:    `1px solid ${semanticColors.separator}`,
     } as React.CSSProperties,
 
     raised: {
@@ -48,7 +48,7 @@ export const cardStyles = {
     } as React.CSSProperties,
 
     focused: {
-      outline:       `2px solid ${tokens.colors.blue}`,
+      outline:       `2px solid ${semanticColors.focusRing}`,
       outlineOffset: '2px',
     } as React.CSSProperties,
 
@@ -66,7 +66,7 @@ export const cardStyles = {
       gap:           tokens.spacing['3'],
       marginBottom:  tokens.spacing['4'],
       paddingBottom: tokens.spacing['4'],
-      borderBottom:  `1px solid ${tokens.colors.separator}`,
+      borderBottom:  `1px solid ${semanticColors.separator}`,
     } as React.CSSProperties,
 
     icon: {
@@ -79,7 +79,7 @@ export const cardStyles = {
     title: {
       fontWeight:  tokens.typography.weightBold,
       fontSize:    tokens.typography.sizeLg,
-      color:       tokens.colors.textPrimary,
+      color:       semanticColors.text,
       lineHeight:  tokens.typography.lineHeightTight,
     } as React.CSSProperties,
   },
@@ -96,14 +96,14 @@ export const cardStyles = {
     title: {
       fontWeight:   tokens.typography.weightBold,
       fontSize:     tokens.typography.sizeLg,
-      color:        tokens.colors.textPrimary,
+      color:        semanticColors.text,
       marginBottom: tokens.spacing['2'],
       lineHeight:   tokens.typography.lineHeightTight,
     } as React.CSSProperties,
 
     description: {
       fontSize:   tokens.typography.sizeMd,
-      color:      tokens.colors.textSecondary,
+      color:      semanticColors.secondaryText,
       lineHeight: tokens.typography.lineHeightNormal,
     } as React.CSSProperties,
   },

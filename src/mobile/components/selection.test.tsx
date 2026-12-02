@@ -1,11 +1,32 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
-import { DropdownCheckbox, LanguageToggle, Select } from '../index'
+import { Checkbox, DropdownCheckbox, LanguageToggle, Select } from '../index'
 
 const options = [
   { value: 'a', label: 'Alpha' },
   { value: 'b', label: 'Beta', disabled: true },
   { value: 'c', label: 'Gamma' },
 ]
+
+it('supports controlled and indeterminate native checkbox semantics', () => {
+  const change = jest.fn()
+  const { rerender } = render(<Checkbox label="Scan" defaultChecked onChange={change} />)
+  expect(screen.getByRole('checkbox', { name: 'Scan' })).toBeChecked()
+  fireEvent.press(screen.getByRole('checkbox', { name: 'Scan' }))
+  expect(change).toHaveBeenCalledWith(false)
+  rerender(<Checkbox label="Scan" checked={false} indeterminate onChange={change} />)
+  expect(screen.getByRole('checkbox', { name: 'Scan' })).toHaveProp('accessibilityState', { checked: 'mixed', disabled: false })
+})
+
+it('bulk selects enabled native options with one callback', () => {
+  const change = jest.fn()
+  render(<DropdownCheckbox label="Tags" options={options} defaultValue={['b', 'off-page']} onChange={change} selectAll selectAllLabel="All" />)
+  fireEvent.press(screen.getByRole('button', { name: 'Tags' }))
+  fireEvent.press(screen.getByRole('checkbox', { name: 'All' }))
+  expect(change).toHaveBeenCalledTimes(1)
+  expect(change).toHaveBeenCalledWith(['b', 'off-page', 'a', 'c'])
+  fireEvent.press(screen.getByRole('button', { name: 'Clear' }))
+  expect(change).toHaveBeenLastCalledWith(['b', 'off-page'])
+})
 
 it('selects an option, closes the modal and respects controlled values', () => {
   const change = jest.fn()

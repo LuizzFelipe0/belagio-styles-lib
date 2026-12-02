@@ -14,10 +14,11 @@ export interface FormFieldProps {
   description?: string
   required?: boolean
   error?: string
+  requiredText?: string
 }
-export function FormField({ label, children, description, required = false, error }: FormFieldProps) {
+export function FormField({ label, children, description, required = false, error, requiredText = 'Required' }: FormFieldProps) {
   const { colors, fontFamily } = useMobileTheme()
-  const hint = [children.props.accessibilityHint, description, required ? 'Required' : undefined, error].filter(Boolean).join('. ')
+  const hint = [children.props.accessibilityHint, description, required ? requiredText : undefined, error].filter(Boolean).join('. ')
   return (
     <View style={styles.stack}>
       <Text style={{ color: colors.text, fontFamily, fontWeight: '700' }}>{label}{required ? ' *' : ''}</Text>

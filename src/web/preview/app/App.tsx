@@ -6,6 +6,8 @@ import { Button, DeleteButton, UpdateButton, AddButton } from '../../components/
 import { InfoButton } from '../../components/InfoButton'
 import { Input, SearchInput, PasswordInput, EmailInput } from '../../components/Input'
 import { Card } from '../../components/Card'
+import { Badge } from '../../components/Badge'
+import { Checkbox } from '../../components/Checkbox'
 import { DropdownCheckbox } from '../../components/DropdownCheckbox'
 import { Header } from '../../components/Header'
 import { Table } from '../../components/Table'
@@ -16,6 +18,7 @@ import { Sidebar } from '../../components/Sidebar'
 import { LanguageToggle, type SiteLanguage } from '../../components/LanguageToggle'
 import { Alert } from '../../components/Alert'
 import { Dialog } from '../../components/Dialog'
+import { Drawer } from '../../components/Drawer'
 import { EmptyState } from '../../components/EmptyState'
 import { FormField } from '../../components/FormField'
 import { Progress } from '../../components/Progress'
@@ -38,18 +41,40 @@ const Group = ({ label, children }: { label: string; children: React.ReactNode }
   </div>
 )
 
+// A single switch applies consumer tokens to every public component in the preview.
+const consumerPalette = {
+  '--belagio-color-primary': '#0b0b0c',
+  '--belagio-color-on-primary': '#ffffff',
+  '--belagio-color-secondary': '#eae5dc',
+  '--belagio-color-on-secondary': '#0b0b0c',
+  '--belagio-color-surface': '#ffffff',
+  '--belagio-color-text': '#0b0b0c',
+  '--belagio-color-secondary-text': '#625f59',
+  '--belagio-color-border': '#d7d1c8',
+  '--belagio-color-focus-ring': '#536a1c',
+} as React.CSSProperties
+
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [activeSidebarItem, setActiveSidebarItem] = useState('overview')
   const [siteLanguage, setSiteLanguage] = useState<SiteLanguage>('pt-BR')
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [previewStep, setPreviewStep] = useState(0)
+  const [selectedOption, setSelectedOption] = useState('basic')
   const [showWarning, setShowWarning] = useState(true)
+  const [customPalette, setCustomPalette] = useState(false)
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(['documents'])
 
   return (
     <>
 
-      <div style={layout.page}>
+      <div style={{ ...layout.page, ...(customPalette ? { ...consumerPalette, backgroundColor: '#f1ede7' } : {}) }}>
         <h1 style={layout.pageTitle}>belagio-styles-lib</h1>
+        <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 32 }}>
+          <input type="checkbox" checked={customPalette} onChange={event => setCustomPalette(event.target.checked)} />
+          Preview custom palette
+        </label>
         <p style={layout.subtitle}>Typescript Styles Library · Montserrat Bold · CSS-in-JS</p>
 
         {sidebarOpen && (
@@ -152,6 +177,7 @@ export default function App() {
           <Group label="Variants">
             <div style={layout.row}>
               <Button variant="primary">Primary</Button>
+              <Button variant="secondary">Secondary</Button>
               <Button variant="danger">Danger</Button>
               <Button variant="success">Success</Button>
               <Button variant="ghost">Ghost</Button>
@@ -176,6 +202,8 @@ export default function App() {
 
           <Group label="Compositions">
             <div style={layout.row}>
+              <Button leftIcon="+">With icon</Button>
+              <Button variant="ghost" loading loadingText="Working">Continue</Button>
               <DeleteButton>Delete</DeleteButton>
               <UpdateButton>Update</UpdateButton>
               <AddButton>Add</AddButton>
@@ -214,17 +242,26 @@ export default function App() {
         </Section>
 
         <Section title="Dropdown Checkbox">
-          <Group label="Controlled selection with selected values">
+          <Group label="Standalone checkbox states">
+            <div style={layout.column}>
+              <Checkbox label="Include archives" description="Search supported archive files." defaultChecked />
+              <Checkbox label="Some folders selected" indeterminate />
+            </div>
+          </Group>
+          <Group label="Controlled selection and bulk actions">
             <div style={layout.column}>
               <DropdownCheckbox
-                label="Teams"
+                label="Categories"
                 options={[
-                  { value: 'design', label: 'Design' },
-                  { value: 'engineering', label: 'Engineering' },
-                  { value: 'operations', label: 'Operations' },
+                  { value: 'documents', label: 'Documents' },
+                  { value: 'photos', label: 'Photos' },
+                  { value: 'locked', label: 'Unavailable', disabled: true },
                 ]}
-                defaultValue={['design']}
-                onChange={(values) => console.log('Selected teams:', values)}
+                value={selectedCategories}
+                onChange={setSelectedCategories}
+                selectAll
+                selectAllLabel="Select all"
+                clearLabel="Clear selection"
               />
               <DropdownCheckbox
                 label="Disabled example"
@@ -242,20 +279,33 @@ export default function App() {
                 <Input placeholder="Select a folder" />
               </FormField>
               {showWarning && <Alert tone="warning" title="Review the result" onClose={() => setShowWarning(false)}>Some disk areas could not be validated.</Alert>}
-              <Progress label="Scan progress" value={80} max={100} />
-              <Stepper label="Recovery workflow" activeStep={1} steps={[
-                { label: 'Select disk' },
-                { label: 'Choose files' },
-                { label: 'Recover' },
-              ]} />
-              <Button onClick={() => setDialogOpen(true)}>Open dialog</Button>
+              <Progress label="Processing" value={3} max={100} size="sm" tone="primary" />
+              <Progress label="Discovering" indeterminate />
+              <Stepper label="Example workflow" steps={[{ label: 'Choose' }, { label: 'Review' }, { label: 'Finish', disabled: previewStep < 1 }]} activeStep={previewStep} onStepChange={setPreviewStep} />
+              <div style={layout.row}>
+                <Button onClick={() => setDialogOpen(true)}>Open dialog</Button>
+                <Button variant="secondary" onClick={() => setDrawerOpen(true)}>Open filters</Button>
+              </div>
               <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} title="Confirm recovery" description="Review your choices before starting.">
                 <Button onClick={() => setDialogOpen(false)}>Continue</Button>
               </Dialog>
+              <Drawer open={drawerOpen} title="Filters" description="Refine this example." onClose={() => setDrawerOpen(false)} footer={<Button onClick={() => setDrawerOpen(false)}>Apply</Button>}>
+                <Checkbox label="Include completed items" />
+              </Drawer>
             </div>
           </Group>
-          <Group label="Generic empty state">
-            <EmptyState title="No files selected" description="Choose files from the catalog to continue." action={<Button variant="ghost">Browse files</Button>} />
+          <Group label="Compact empty state">
+            <EmptyState role="status" title="No files selected" description="Choose files from the catalog to continue." size="compact" action={<Button variant="secondary">Browse files</Button>} />
+          </Group>
+        </Section>
+
+        <Section title="Badge">
+          <Group label="Semantic status tones">
+            <div style={layout.row}>
+              <Badge tone="success">Ready</Badge>
+              <Badge tone="warning" size="sm">Pending</Badge>
+              <Badge tone="error" variant="solid">Failed</Badge>
+            </div>
           </Group>
         </Section>
 
@@ -308,6 +358,18 @@ export default function App() {
             <div style={layout.row}>
               <Card title="Disabled card" description="No interaction." disabled />
             </div>
+          </Group>
+          <Group label="Exclusive option composed with native radio">
+            <div style={{ ...layout.row, alignItems: 'stretch' }}>
+              {['basic', 'extended'].map(option => <label key={option} style={{ flex: '1 1 18rem', cursor: 'pointer' }}>
+                <Card hasHeader title={option === 'basic' ? 'Basic' : 'Extended'} style={{ border: selectedOption === option ? '2px solid var(--belagio-color-primary, #305CDE)' : undefined }}>
+                  <input type="radio" name="preview-option" value={option} checked={selectedOption === option} onChange={() => setSelectedOption(option)} /> {option}
+                </Card>
+              </label>)}
+            </div>
+          </Group>
+          <Group label="Summary metric composed from Card">
+            <Card hasHeader title="Total records"><strong>12,480</strong><p>Updated just now</p></Card>
           </Group>
         </Section>
 

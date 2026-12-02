@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import { Modal, Text } from 'react-native'
 import {
-  AddButton, Alert, DeleteButton, Dialog, EmailInput, EmptyState, Footer,
+  AddButton, Alert, Badge, DeleteButton, Dialog, Drawer, EmailInput, EmptyState, Footer,
   FormField, Header, InfoButton, Input, PasswordInput, Progress, SearchInput,
   ServiceDocument, Sidebar, Stepper, Table, UpdateButton,
 } from '../index'
@@ -14,6 +14,38 @@ it('dismisses a native dialog through Android back and the close button', () => 
   expect(close).toHaveBeenCalledTimes(2)
   rerender(<Dialog open={false} onClose={close} title="Confirm">Body</Dialog>)
   expect(screen.queryByText('Body')).toBeNull()
+})
+
+it('keeps native backdrop dismissal optional and renders dialog composition', () => {
+  const close = jest.fn()
+  const { rerender } = render(<Dialog open onClose={close} title="Audit" footer={<Text>Done</Text>} showCloseButton={false}>Body</Dialog>)
+  fireEvent.press(screen.getByTestId('dialog-backdrop'))
+  expect(close).not.toHaveBeenCalled()
+  expect(screen.getByText('Done')).toBeOnTheScreen()
+  rerender(<Dialog open onClose={close} title="Audit" closeOnBackdropClick>Body</Dialog>)
+  fireEvent.press(screen.getByTestId('dialog-backdrop'))
+  expect(close).toHaveBeenCalledTimes(1)
+})
+
+it('navigates available native steps and closes a lateral drawer', () => {
+  const change = jest.fn()
+  const close = jest.fn()
+  render(<>
+    <Stepper steps={[{ label: 'Choose' }, { label: 'Finish', disabled: true }]} activeStep={0} onStepChange={change} />
+    <Drawer open title="Filters" onClose={close}>Options</Drawer>
+  </>)
+  fireEvent.press(screen.getByRole('button', { name: 'Choose' }))
+  expect(screen.getByRole('button', { name: 'Finish' })).toBeDisabled()
+  expect(change).toHaveBeenCalledTimes(1)
+  fireEvent.press(screen.getByTestId('dialog-backdrop'))
+  expect(close).toHaveBeenCalledTimes(1)
+})
+
+it('renders a semantic native badge without status announcements', () => {
+  render(<Badge tone="warning" icon="!">Pending</Badge>)
+  expect(screen.getByText('Pending')).toBeOnTheScreen()
+  expect(screen.getByText('!')).toBeOnTheScreen()
+  expect(screen.getByText('Pending')).not.toHaveProp('accessibilityLiveRegion')
 })
 
 it('opens information on touch and dismisses an alert', () => {
@@ -45,7 +77,12 @@ it('clamps progress and supports invalid values', () => {
   const { rerender } = render(<Progress value={120} label="Upload" />)
   expect(screen.getByRole('progressbar')).toHaveAccessibilityValue({ now: 100, max: 100, text: '100%' })
   rerender(<Progress value={Number.NaN} max={-1} label="Upload" />)
-  expect(screen.getByRole('progressbar')).toHaveAccessibilityValue({ now: 0, max: 100, text: '0%' })
+  expect(screen.getByRole('progressbar')).not.toHaveProp('accessibilityValue')
+})
+
+it('exposes unknown native progress without a fabricated numeric value', () => {
+  render(<Progress label="Scanning" indeterminate size="sm" />)
+  expect(screen.getByRole('progressbar', { name: 'Scanning' })).not.toHaveProp('accessibilityValue')
 })
 
 it('renders table slots, empty data and service document content', () => {

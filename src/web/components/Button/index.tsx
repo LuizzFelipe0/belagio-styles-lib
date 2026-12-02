@@ -1,77 +1,49 @@
-import React, { useState } from 'react'
+import React, { forwardRef, useState } from 'react'
 import type { ComponentSize as ButtonSize, ButtonVariant } from '../../../shared/component-types'
 import { getButtonStyle } from './styles'
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
-export interface ButtonProps {
-  type?: 'button' | 'submit' | 'reset'
+export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'size'> {
   variant?: ButtonVariant
   size?: ButtonSize
-  disabled?: boolean
   loading?: boolean
-  children?: React.ReactNode
-  onClick?: () => void
-  className?: string
-  style?: React.CSSProperties
-  'aria-label'?: string
-  'aria-controls'?: string
-  'aria-expanded'?: boolean
+  loadingText?: string
+  leftIcon?: React.ReactNode
+  rightIcon?: React.ReactNode
+  fullWidth?: boolean
 }
 
-// ─── Component ────────────────────────────────────────────────────────────────
-
-export const Button = ({
-  type     = 'button',
-  variant  = 'primary',
-  size     = 'md',
-  disabled = false,
-  loading  = false,
-  children,
-  onClick,
-  className,
-  style,
-  'aria-label': ariaLabel,
-  'aria-controls': ariaControls,
-  'aria-expanded': ariaExpanded,
-}: ButtonProps) => {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({
+  type = 'button', variant = 'primary', size = 'md', disabled = false,
+  loading = false, loadingText, leftIcon, rightIcon, fullWidth = false,
+  children, onMouseEnter, onMouseLeave, onFocus, onBlur, onClick, style,
+  ...nativeProps
+}, ref) {
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
-
   const isInert = disabled || loading
 
   return (
     <button
+      {...nativeProps}
+      ref={ref}
       type={type}
-      style={getButtonStyle({ variant, size, disabled, loading, hovered, focused, customStyle: style })}
-      className={className}
+      style={{ ...getButtonStyle({ variant, size, disabled, loading, hovered, focused, customStyle: style }), ...(fullWidth && { width: '100%' }) }}
       disabled={isInert}
-      aria-disabled={isInert}
-      aria-label={ariaLabel}
-      aria-controls={ariaControls}
-      aria-expanded={ariaExpanded}
-      aria-busy={loading}
-      onClick={!isInert ? onClick : undefined}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
+      aria-disabled={isInert || undefined}
+      aria-busy={loading || undefined}
+      onClick={isInert ? undefined : onClick}
+      onMouseEnter={(event) => { setHovered(true); onMouseEnter?.(event) }}
+      onMouseLeave={(event) => { setHovered(false); onMouseLeave?.(event) }}
+      onFocus={(event) => { setFocused(true); onFocus?.(event) }}
+      onBlur={(event) => { setFocused(false); onBlur?.(event) }}
     >
-      {loading ? '...' : children}
+      {leftIcon && <span aria-hidden="true">{leftIcon}</span>}
+      {loading ? (loadingText ?? '...') : children}
+      {rightIcon && <span aria-hidden="true">{rightIcon}</span>}
     </button>
   )
-}
+})
 
-// ─── Compositions ─────────────────────────────────────────────────────────────
-
-export const DeleteButton = (props: Partial<ButtonProps>) => (
-  <Button variant="danger" {...props} />
-)
-
-export const UpdateButton = (props: Partial<ButtonProps>) => (
-  <Button variant="primary" {...props} />
-)
-
-export const AddButton = (props: Partial<ButtonProps>) => (
-  <Button variant="success" {...props} />
-)
+export const DeleteButton = (props: Partial<ButtonProps>) => <Button variant="danger" {...props} />
+export const UpdateButton = (props: Partial<ButtonProps>) => <Button variant="primary" {...props} />
+export const AddButton = (props: Partial<ButtonProps>) => <Button variant="success" {...props} />
