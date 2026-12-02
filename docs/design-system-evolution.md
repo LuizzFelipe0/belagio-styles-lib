@@ -33,3 +33,15 @@ The implementation sequence is theme/contracts, forms/feedback, navigation/overl
 **Review findings and corrections.** Review requested changes for unnamed native custom labels, unassociated descriptions, loss of Web indeterminate DOM state after a click, fabricated values for invalid totals, and clearing off-page selected values. The native Checkbox type now requires an accessible label for custom content and composes a textual hint; Web Checkbox reasserts indeterminate state after change. Invalid/nonfinite progress is indeterminate, and bulk clear preserves off-page selections. This changes the old invalid-progress fallback from a reported 0% to an unknown state intentionally.
 
 **Validation and decision.** The corrected suite passed 74 Web and 19 native component tests plus typecheck. Build and visual/device checks remain to be repeated at final validation. Approve with follow-up for browser/device interaction and color review. No new production dependency was added.
+
+## Navigation and overlays review
+
+**Intent.** Allow controlled step navigation while leaving routing and eligibility rules in the application; provide a transient lateral filter overlay without conflating it with persistent Sidebar navigation.
+
+**Implementation.** Stepper keeps its informational output when `onStepChange` is absent. Optional interactive buttons/Pressables use per-step disabled state and native keyboard/touch activation. Drawer composes Dialog's focus trap, Escape handling and backdrop dismissal; its Web and native adapters only change placement and sizing. No routing, gesture or animation dependency was added.
+
+**Alternatives.** A second overlay implementation would duplicate focus and cleanup logic. A general overlay framework is unnecessary with two use cases. The `step.disabled` model lets the consumer map its own highest-available-step rule without storing business progression in Belagio.
+
+**Review findings and corrections.** The independent review caught a completed-step marker regression (`✓` changed to `V`) and a Web Drawer `maxHeight` prop that was accepted but ignored. The marker is restored with a default-mode regression test; Drawer omits the incompatible height prop because the panel intentionally spans the viewport.
+
+**Validation and decision.** Interaction and disabled-step tests cover the controlled contract; Drawer tests cover placement and backdrop/content distinction. Approve with follow-up for visual/browser and native device checks.

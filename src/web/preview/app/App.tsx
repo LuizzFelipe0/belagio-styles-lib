@@ -17,6 +17,7 @@ import { Sidebar } from '../../components/Sidebar'
 import { LanguageToggle, type SiteLanguage } from '../../components/LanguageToggle'
 import { Alert } from '../../components/Alert'
 import { Dialog } from '../../components/Dialog'
+import { Drawer } from '../../components/Drawer'
 import { EmptyState } from '../../components/EmptyState'
 import { FormField } from '../../components/FormField'
 import { Progress } from '../../components/Progress'
@@ -44,6 +45,8 @@ export default function App() {
   const [activeSidebarItem, setActiveSidebarItem] = useState('overview')
   const [siteLanguage, setSiteLanguage] = useState<SiteLanguage>('pt-BR')
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [previewStep, setPreviewStep] = useState(0)
   const [showWarning, setShowWarning] = useState(true)
 
   return (
@@ -81,6 +84,13 @@ export default function App() {
             <Progress label="Discovering" indeterminate size="md" />
             <EmptyState role="status" title="No results" description="Change the filters." size="compact" action={<Button variant="secondary">Reset</Button>} />
           </Group>
+        </Section>
+        <Section title="Navigation and overlays">
+          <Stepper label="Example workflow" steps={[{ label: 'Choose' }, { label: 'Review' }, { label: 'Finish', disabled: previewStep < 1 }]} activeStep={previewStep} onStepChange={setPreviewStep} />
+          <Button variant="secondary" onClick={() => setDrawerOpen(true)}>Open filters</Button>
+          <Drawer open={drawerOpen} title="Filters" description="Refine this example." onClose={() => setDrawerOpen(false)} footer={<Button onClick={() => setDrawerOpen(false)}>Apply</Button>}>
+            <Checkbox label="Include completed items" />
+          </Drawer>
         </Section>
         <p style={layout.subtitle}>Typescript Styles Library · Montserrat Bold · CSS-in-JS</p>
 

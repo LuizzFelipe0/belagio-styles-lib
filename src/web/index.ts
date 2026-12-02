@@ -34,6 +34,8 @@ export { Progress } from './components/Progress'
 
 export type { DialogProps, DialogRegion } from './components/Dialog'
 export { Dialog } from './components/Dialog'
+export type { DrawerProps } from './components/Drawer'
+export { Drawer } from './components/Drawer'
 
 export type { EmptyStateProps } from './components/EmptyState'
 export { EmptyState } from './components/EmptyState'

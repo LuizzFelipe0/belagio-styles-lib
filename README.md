@@ -141,6 +141,8 @@ Web themes use scoped CSS variables on an ancestor. The default palette remains 
 
 `Checkbox` is exported independently on Web and mobile. It supports controlled/uncontrolled state and an indeterminate state. Mobile custom React-node labels require an explicit `accessibilityLabel`. `DropdownCheckbox` supports `selectAll`, localized labels and a formatted summary; bulk operations touch only visible enabled options and preserve disabled or absent selected values. `Progress` supports sizes, semantic tones and indeterminate progress. Missing or invalid values/totals are announced without a numeric percentage. `EmptyState` forwards Web section attributes, including opt-in `role="status"`. `FormField` preserves child IDs and descriptions and accepts localized `requiredText`; `Select` and `Input` associate internally rendered labels with generated IDs.
 
+`Stepper` stays informational until `onStepChange` is supplied. In interactive mode, individual `disabled` steps and the overall `disabled` prop block navigation; route changes remain the consumer's responsibility. `Drawer` composes Dialog's modal focus and dismissal behavior in a left or right panel, with controlled `open`, title, body and footer. It closes on backdrop interaction by default. Sidebar remains persistent navigation.
+
 ## Development
 
 ### Source layout

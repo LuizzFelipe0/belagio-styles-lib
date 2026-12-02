@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import { Modal, Text } from 'react-native'
 import {
-  AddButton, Alert, DeleteButton, Dialog, EmailInput, EmptyState, Footer,
+  AddButton, Alert, DeleteButton, Dialog, Drawer, EmailInput, EmptyState, Footer,
   FormField, Header, InfoButton, Input, PasswordInput, Progress, SearchInput,
   ServiceDocument, Sidebar, Stepper, Table, UpdateButton,
 } from '../index'
@@ -23,6 +23,20 @@ it('keeps native backdrop dismissal optional and renders dialog composition', ()
   expect(close).not.toHaveBeenCalled()
   expect(screen.getByText('Done')).toBeOnTheScreen()
   rerender(<Dialog open onClose={close} title="Audit" closeOnBackdropClick>Body</Dialog>)
+  fireEvent.press(screen.getByTestId('dialog-backdrop'))
+  expect(close).toHaveBeenCalledTimes(1)
+})
+
+it('navigates available native steps and closes a lateral drawer', () => {
+  const change = jest.fn()
+  const close = jest.fn()
+  render(<>
+    <Stepper steps={[{ label: 'Choose' }, { label: 'Finish', disabled: true }]} activeStep={0} onStepChange={change} />
+    <Drawer open title="Filters" onClose={close}>Options</Drawer>
+  </>)
+  fireEvent.press(screen.getByRole('button', { name: 'Choose' }))
+  expect(screen.getByRole('button', { name: 'Finish' })).toBeDisabled()
+  expect(change).toHaveBeenCalledTimes(1)
   fireEvent.press(screen.getByTestId('dialog-backdrop'))
   expect(close).toHaveBeenCalledTimes(1)
 })

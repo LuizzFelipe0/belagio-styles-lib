@@ -21,12 +21,13 @@ export interface DialogProps {
   closeOnBackdropClick?: boolean
   closeOnEscape?: boolean
   style?: ViewStyle
+  placement?: 'center' | 'left' | 'right'
 }
 
 export function Dialog({
   id, open, onClose, title, children, description, closeLabel = 'Close dialog',
   closeButtonColor, size = 'md', scrollable = true, footer, headerActions,
-  showCloseButton = true, closeOnBackdropClick = false, closeOnEscape = true, style,
+  showCloseButton = true, closeOnBackdropClick = false, closeOnEscape = true, style, placement = 'center',
 }: DialogProps) {
   const { colors } = useMobileTheme()
   if (!open) return null
@@ -40,9 +41,9 @@ export function Dialog({
           onPress={closeOnBackdropClick ? onClose : undefined}
           style={StyleSheet.absoluteFill}
         />
-        <KeyboardAvoidingView style={styles.center} behavior={Platform.OS === 'ios' ? 'padding' : undefined} pointerEvents="box-none">
+        <KeyboardAvoidingView style={[styles.center, placement !== 'center' && { padding: 0, alignItems: placement === 'left' ? 'flex-start' : 'flex-end' }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined} pointerEvents="box-none">
           <View nativeID={id} accessibilityViewIsModal onAccessibilityEscape={closeOnEscape ? onClose : undefined}
-            style={[styles.panel, { backgroundColor: colors.surface, width: '100%', maxWidth: { sm: 320, md: 480, lg: 720 }[size] }, style]}>
+            style={[styles.panel, { backgroundColor: colors.surface, width: '100%', maxWidth: { sm: 320, md: 480, lg: 720 }[size] }, placement !== 'center' && { height: '100%', maxHeight: '100%' }, style]}>
             <View style={styles.header}>
               <Content accessibilityRole="header" style={styles.title}>{title}</Content>
               {headerActions}
