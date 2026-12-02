@@ -9,6 +9,17 @@ const options: DropdownCheckboxOption[] = [
 ]
 
 describe('DropdownCheckbox', () => {
+  it('selects enabled options in one update and keeps disabled selections when clearing', () => {
+    const onChange = vi.fn()
+    const options = [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }, { value: 'locked', label: 'Locked', disabled: true }]
+    render(<DropdownCheckbox options={options} defaultValue={['locked', 'off-page']} onChange={onChange} selectAll selectAllLabel="All" clearLabel="Clear enabled" />)
+    fireEvent.click(screen.getByRole('button', { name: /Locked/ }))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'All' }))
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect(onChange).toHaveBeenLastCalledWith(['locked', 'off-page', 'a', 'b'])
+    fireEvent.click(screen.getByRole('button', { name: 'Clear enabled' }))
+    expect(onChange).toHaveBeenLastCalledWith(['locked', 'off-page'])
+  })
   it('opens the options panel and shows the placeholder when nothing is selected', () => {
     render(<DropdownCheckbox options={options} aria-label="Teams" />)
 

@@ -1,5 +1,5 @@
 import type React from 'react'
-import { tokens } from '../../tokens'
+import { semanticColors, tokens } from '../../tokens'
 
 export const dropdownCheckboxStyles = {
   wrapper: {
@@ -14,7 +14,7 @@ export const dropdownCheckboxStyles = {
     fontFamily: tokens.typography.fontFamily,
     fontWeight: tokens.typography.weightBold,
     fontSize: tokens.typography.sizeSm,
-    color: tokens.colors.textSecondary,
+    color: semanticColors.secondaryText,
     userSelect: 'none',
   } as React.CSSProperties,
 
@@ -24,10 +24,10 @@ export const dropdownCheckboxStyles = {
     justifyContent: 'space-between',
     gap: tokens.spacing['3'],
     width: '100%',
-    border: `1px solid ${tokens.colors.border}`,
+    border: `1px solid ${semanticColors.border}`,
     borderRadius: tokens.spacing.radiusMd,
-    backgroundColor: tokens.colors.surface,
-    color: tokens.colors.textPrimary,
+    backgroundColor: semanticColors.surface,
+    color: semanticColors.text,
     fontFamily: tokens.typography.fontFamily,
     fontWeight: tokens.typography.weightRegular,
     textAlign: 'left',
@@ -56,15 +56,17 @@ export const dropdownCheckboxStyles = {
 
   states: {
     hovered: {
-      borderColor: tokens.colors.textTertiary,
+      borderColor: semanticColors.tertiaryText,
     } as React.CSSProperties,
     focused: {
-      borderColor: tokens.colors.textPrimary,
+      borderColor: semanticColors.focusRing,
+      outline: `2px solid ${semanticColors.focusRing}`,
+      outlineOffset: '2px',
     } as React.CSSProperties,
     disabled: {
       opacity: 0.4,
       cursor: 'not-allowed',
-      backgroundColor: tokens.colors.backgroundSecondary,
+      backgroundColor: semanticColors.mutedSurface,
     } as React.CSSProperties,
   },
 
@@ -76,15 +78,15 @@ export const dropdownCheckboxStyles = {
   } as React.CSSProperties,
 
   placeholder: {
-    color: tokens.colors.textTertiary,
+    color: semanticColors.tertiaryText,
   } as React.CSSProperties,
 
   chevron: {
     width: '0.8rem',
     height: '0.8rem',
     flexShrink: 0,
-    borderRight: `1.5px solid ${tokens.colors.textSecondary}`,
-    borderBottom: `1.5px solid ${tokens.colors.textSecondary}`,
+    borderRight: `1.5px solid ${semanticColors.secondaryText}`,
+    borderBottom: `1.5px solid ${semanticColors.secondaryText}`,
     transform: 'rotate(45deg) translateY(-0.2rem)',
     transition: 'transform 0.2s ease',
   } as React.CSSProperties,
@@ -106,9 +108,9 @@ export const dropdownCheckboxStyles = {
     overflowY: 'auto',
     marginTop: tokens.spacing['1'],
     padding: tokens.spacing['2'],
-    border: `1px solid ${tokens.colors.separator}`,
+    border: `1px solid ${semanticColors.separator}`,
     borderRadius: tokens.spacing.radiusLg,
-    backgroundColor: tokens.colors.surface,
+    backgroundColor: semanticColors.surface,
     boxShadow: '0 4px 16px rgba(0, 0, 0, 0.12)',
   } as React.CSSProperties,
 
@@ -119,7 +121,7 @@ export const dropdownCheckboxStyles = {
     minHeight: '3.6rem',
     padding: `${tokens.spacing['2']} ${tokens.spacing['3']}`,
     borderRadius: tokens.spacing.radiusMd,
-    color: tokens.colors.textPrimary,
+    color: semanticColors.text,
     fontFamily: tokens.typography.fontFamily,
     fontSize: tokens.typography.sizeMd,
     cursor: 'pointer',
@@ -135,7 +137,7 @@ export const dropdownCheckboxStyles = {
     height: '1.6rem',
     flexShrink: 0,
     margin: 0,
-    accentColor: tokens.colors.blue,
+    accentColor: semanticColors.primary,
     cursor: 'inherit',
   } as React.CSSProperties,
 } as const

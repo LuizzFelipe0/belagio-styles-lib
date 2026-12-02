@@ -23,3 +23,13 @@ The implementation sequence is theme/contracts, forms/feedback, navigation/overl
 **Validation.** Focus, backdrop, nested action, native prop forwarding and contrast cases have regression tests. The final Phase 1 run passed 67 Web and 16 React Native tests, typecheck and build. Automated tests and build do not establish full WCAG compliance, visual quality in a real browser or native runtime behavior. A visual and device smoke test is required before publication.
 
 **Decision.** Approve with follow-up for browser and device validation. No new production dependency or breaking prop rename was introduced. Existing consumers can adopt the additions incrementally.
+
+## Forms and feedback review
+
+**Intent.** Replace duplicated checkbox and bulk-selection presentation, represent uncertain progress honestly, and preserve native form/accessibility behavior.
+
+**Implementation.** The independent Checkbox uses native input/Pressable primitives. DropdownCheckbox reuses it and operates in one update over enabled options; it preserves selected values that are disabled or absent from the current option list. Progress removes the misleading minimum fill, adds compact/unknown states and keeps its existing determinate default size. EmptyState accepts consumer ARIA attributes, FormField preserves child IDs and localizes required text, and Input/Select generate IDs for internal labels.
+
+**Review findings and corrections.** Review requested changes for unnamed native custom labels, unassociated descriptions, loss of Web indeterminate DOM state after a click, fabricated values for invalid totals, and clearing off-page selected values. The native Checkbox type now requires an accessible label for custom content and composes a textual hint; Web Checkbox reasserts indeterminate state after change. Invalid/nonfinite progress is indeterminate, and bulk clear preserves off-page selections. This changes the old invalid-progress fallback from a reported 0% to an unknown state intentionally.
+
+**Validation and decision.** The corrected suite passed 74 Web and 19 native component tests plus typecheck. Build and visual/device checks remain to be repeated at final validation. Approve with follow-up for browser/device interaction and color review. No new production dependency was added.

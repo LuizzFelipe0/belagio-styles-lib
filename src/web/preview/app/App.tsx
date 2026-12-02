@@ -6,6 +6,7 @@ import { Button, DeleteButton, UpdateButton, AddButton } from '../../components/
 import { InfoButton } from '../../components/InfoButton'
 import { Input, SearchInput, PasswordInput, EmailInput } from '../../components/Input'
 import { Card } from '../../components/Card'
+import { Checkbox } from '../../components/Checkbox'
 import { DropdownCheckbox } from '../../components/DropdownCheckbox'
 import { Header } from '../../components/Header'
 import { Table } from '../../components/Table'
@@ -68,6 +69,18 @@ export default function App() {
             <Button variant="ghost" loading loadingText="Working">Continue</Button>
             <Card title="Themed card" description="Uses the same public component." style={{ marginTop: 16 }} />
           </div>
+        </Section>
+        <Section title="Forms and feedback">
+          <Group label="Native checkbox states and bulk selection">
+            <Checkbox label="Include archives" description="Search supported archive files." defaultChecked />
+            <Checkbox label="Some folders selected" indeterminate />
+            <DropdownCheckbox label="Categories" options={[{ value: 'documents', label: 'Documents' }, { value: 'photos', label: 'Photos' }, { value: 'locked', label: 'Unavailable', disabled: true }]} selectAll selectAllLabel="Select all" clearLabel="Clear selection" />
+          </Group>
+          <Group label="Known and unknown progress">
+            <Progress label="Processing" value={3} max={100} size="sm" tone="primary" />
+            <Progress label="Discovering" indeterminate size="md" />
+            <EmptyState role="status" title="No results" description="Change the filters." size="compact" action={<Button variant="secondary">Reset</Button>} />
+          </Group>
         </Section>
         <p style={layout.subtitle}>Typescript Styles Library · Montserrat Bold · CSS-in-JS</p>
 

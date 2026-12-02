@@ -22,6 +22,14 @@ const injectFont = (): void => {
 
 const GLOBAL_CSS = `
 
+  @keyframes belagio-progress-indeterminate {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(260%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .belagio-progress__fill { animation: none !important; transition: none !important; }
+  }
+
   html {
     font-size: 62.5%;
     box-sizing: border-box;

@@ -1,9 +1,10 @@
-import React, { forwardRef, useState } from 'react'
+import React, { forwardRef, useId, useState } from 'react'
 import { getSelectStyle, selectStyles, type SelectSize } from './styles'
 
 export interface SelectOption {
   value: string
   label: string
+  disabled?: boolean
 }
 
 export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'value' | 'defaultValue' | 'onChange'> {
@@ -35,11 +36,14 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
 }, ref) {
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
+  const generatedId = useId()
+  const controlId = selectProps.id ?? (label ? `select-${generatedId}` : undefined)
   return (
     <div style={selectStyles.wrapper}>
-      {label && <label htmlFor={selectProps.id} style={selectStyles.label}>{label}</label>}
+      {label && <label htmlFor={controlId} style={selectStyles.label}>{label}</label>}
       <select
         {...selectProps}
+        id={controlId}
         ref={ref}
         value={value}
         defaultValue={defaultValue}
@@ -53,7 +57,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         onFocus={(event) => { setFocused(true); onFocus?.(event) }}
         onBlur={(event) => { setFocused(false); onBlur?.(event) }}
       >
-        {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+        {options.map((option) => <option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>)}
       </select>
     </div>
   )

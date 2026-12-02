@@ -56,7 +56,12 @@ it('clamps progress and supports invalid values', () => {
   const { rerender } = render(<Progress value={120} label="Upload" />)
   expect(screen.getByRole('progressbar')).toHaveAccessibilityValue({ now: 100, max: 100, text: '100%' })
   rerender(<Progress value={Number.NaN} max={-1} label="Upload" />)
-  expect(screen.getByRole('progressbar')).toHaveAccessibilityValue({ now: 0, max: 100, text: '0%' })
+  expect(screen.getByRole('progressbar')).not.toHaveProp('accessibilityValue')
+})
+
+it('exposes unknown native progress without a fabricated numeric value', () => {
+  render(<Progress label="Scanning" indeterminate size="sm" />)
+  expect(screen.getByRole('progressbar', { name: 'Scanning' })).not.toHaveProp('accessibilityValue')
 })
 
 it('renders table slots, empty data and service document content', () => {

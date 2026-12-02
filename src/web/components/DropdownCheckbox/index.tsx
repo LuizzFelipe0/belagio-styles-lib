@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { dropdownCheckboxStyles, getDropdownChevronStyle, getDropdownOptionStyle, getDropdownPanelStyle, getDropdownTriggerStyle, getDropdownValueStyle, type DropdownCheckboxSize } from './styles'
+import { Checkbox } from '../Checkbox'
 
 export interface DropdownCheckboxOption {
   value: string
@@ -19,6 +20,15 @@ export interface DropdownCheckboxProps {
   disabled?: boolean
   onChange?: (selectedValues: string[]) => void
   'aria-label'?: string
+  selectAll?: boolean
+  selectAllLabel?: string
+  clearLabel?: string
+  emptyLabel?: string
+  groupLabel?: string
+  formatValue?: (selectedValues: string[], selectedOptions: DropdownCheckboxOption[]) => string
+  maxPanelHeight?: React.CSSProperties['maxHeight']
+  className?: string
+  style?: React.CSSProperties
 }
 
 export const DropdownCheckbox = ({
@@ -31,6 +41,15 @@ export const DropdownCheckbox = ({
   disabled = false,
   onChange,
   'aria-label': ariaLabel,
+  selectAll = false,
+  selectAllLabel = 'Select all',
+  clearLabel = 'Clear',
+  emptyLabel = 'No options',
+  groupLabel,
+  formatValue,
+  maxPanelHeight,
+  className,
+  style,
 }: DropdownCheckboxProps) => {
   const [internalValue, setInternalValue] = useState(defaultValue)
   const [open, setOpen] = useState(false)
@@ -47,7 +66,12 @@ export const DropdownCheckbox = ({
   const selectedLabels = options
     .filter((option) => selectedValues.includes(option.value))
     .map((option) => option.label)
-  const displayValue = selectedLabels.length > 0 ? selectedLabels.join(', ') : placeholder
+  const displayValue = formatValue?.(selectedValues, options.filter(option => selectedValues.includes(option.value))) ??
+    (selectedLabels.length > 0 ? selectedLabels.join(', ') : placeholder)
+  const enabledOptions = options.filter(option => !option.disabled)
+  const enabledSelected = enabledOptions.filter(option => selectedValues.includes(option.value))
+  const allSelected = enabledOptions.length > 0 && enabledSelected.length === enabledOptions.length
+  const someSelected = enabledSelected.length > 0 && !allSelected
 
   const triggerStyle = getDropdownTriggerStyle(size, disabled, hovered, focused)
 
@@ -62,6 +86,16 @@ export const DropdownCheckbox = ({
     return () => document.removeEventListener('mousedown', handleOutsideMouseDown)
   }, [open])
 
+  useEffect(() => { if (disabled) setOpen(false) }, [disabled])
+
+  const updateSelection = (nextValues: string[]) => {
+    if (value === undefined) setInternalValue(nextValues)
+    onChange?.(nextValues)
+  }
+
+  const selectEnabled = () => updateSelection([...new Set([...selectedValues, ...enabledOptions.map(option => option.value)])])
+  const clearEnabled = () => updateSelection(selectedValues.filter(selected => !options.some(option => option.value === selected && !option.disabled)))
+
   const toggleValue = (option: DropdownCheckboxOption) => {
     if (disabled || option.disabled) return
 
@@ -69,8 +103,7 @@ export const DropdownCheckbox = ({
       ? selectedValues.filter((selectedValue) => selectedValue !== option.value)
       : [...selectedValues, option.value]
 
-    if (value === undefined) setInternalValue(nextValues)
-    onChange?.(nextValues)
+    updateSelection(nextValues)
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -82,7 +115,7 @@ export const DropdownCheckbox = ({
   }
 
   return (
-    <div ref={rootRef} style={dropdownCheckboxStyles.wrapper} onKeyDown={handleKeyDown}>
+    <div ref={rootRef} className={className} style={{ ...dropdownCheckboxStyles.wrapper, ...style }} onKeyDown={handleKeyDown}>
       {label && <span id={labelId} style={dropdownCheckboxStyles.label}>{label}</span>}
 
       <button
@@ -116,25 +149,28 @@ export const DropdownCheckbox = ({
       <div
         id={optionsId}
         role="group"
-        aria-label={`${label ?? ariaLabel ?? 'Dropdown'} options`}
+        aria-label={groupLabel ?? `${label ?? ariaLabel ?? 'Dropdown'} options`}
         hidden={!open}
-        style={getDropdownPanelStyle(open)}
+        style={{ ...getDropdownPanelStyle(open), maxHeight: maxPanelHeight ?? dropdownCheckboxStyles.panel.maxHeight }}
       >
+        {selectAll && enabledOptions.length > 0 && <>
+          <Checkbox label={selectAllLabel} checked={allSelected} indeterminate={someSelected} onChange={checked => checked ? selectEnabled() : clearEnabled()} />
+          <button type="button" disabled={enabledSelected.length === 0} onClick={clearEnabled}>{clearLabel}</button>
+        </>}
+        {options.length === 0 && <span>{emptyLabel}</span>}
         {options.map((option) => (
-          <label
+          <div
             key={option.value}
             style={getDropdownOptionStyle(Boolean(option.disabled))}
           >
-            <input
-              type="checkbox"
+            <Checkbox
               value={option.value}
               checked={selectedValues.includes(option.value)}
               disabled={disabled || option.disabled}
-              style={dropdownCheckboxStyles.checkbox}
+              label={option.label}
               onChange={() => toggleValue(option)}
             />
-            <span>{option.label}</span>
-          </label>
+          </div>
         ))}
       </div>
     </div>

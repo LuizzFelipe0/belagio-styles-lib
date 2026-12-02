@@ -1,5 +1,6 @@
 export { AddButton, Button, DeleteButton, UpdateButton, type ButtonProps } from './components/Button'
 export { Card, type CardProps } from './components/Card'
+export { Checkbox, type CheckboxProps } from './components/Checkbox'
 export { EmailInput, Input, PasswordInput, SearchInput, type InputProps } from './components/Input'
 export { Alert, type AlertProps, type AlertTone } from './components/Alert'
 export { Dialog, type DialogProps } from './components/Dialog'
