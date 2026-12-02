@@ -16,7 +16,7 @@ export const inputStyles = {
     fontFamily: tokens.typography.fontFamily,
     fontWeight: tokens.typography.weightBold,
     fontSize:   tokens.typography.sizeSm,
-    color:      tokens.colors.textSecondary,
+    color:      semanticColors.secondaryText,
     userSelect: 'none',
   } as React.CSSProperties,
 
@@ -54,18 +54,20 @@ export const inputStyles = {
 
   states: {
     hovered: {
-      borderColor: tokens.colors.textTertiary,
+      borderColor: semanticColors.tertiaryText,
       cursor:      'pointer',
     } as React.CSSProperties,
 
     focused: {
-      borderColor: tokens.colors.textTertiary,
+      borderColor: semanticColors.focusRing,
+      outline: `2px solid ${semanticColors.focusRing}`,
+      outlineOffset: '2px',
     } as React.CSSProperties,
 
     disabled: {
       opacity:         0.4,
       cursor:          'not-allowed',
-      backgroundColor: tokens.colors.backgroundSecondary,
+      backgroundColor: semanticColors.mutedSurface,
     } as React.CSSProperties,
   },
 

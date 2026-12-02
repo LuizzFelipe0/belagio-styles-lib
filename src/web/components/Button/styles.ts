@@ -24,17 +24,23 @@ export const buttonStyles = {
   variants: {
     primary: {
       backgroundColor: semanticColors.primary,
-      color:           tokens.colors.textOnColor,
+      color:           semanticColors.onPrimary,
     } as React.CSSProperties,
 
     danger: {
       backgroundColor: semanticColors.error,
-      color:           tokens.colors.textOnColor,
+      color:           semanticColors.onError,
     } as React.CSSProperties,
 
     success: {
       backgroundColor: semanticColors.success,
-      color:           tokens.colors.textOnColor,
+      color:           semanticColors.onSuccess,
+    } as React.CSSProperties,
+
+    secondary: {
+      backgroundColor: semanticColors.secondary,
+      color: semanticColors.onSecondary,
+      border: `1px solid ${semanticColors.border}`,
     } as React.CSSProperties,
 
     ghost: {
@@ -70,8 +76,8 @@ export const buttonStyles = {
     } as React.CSSProperties,
 
     focused: {
-      
-      outlineOffset: '1px',
+      outline: `2px solid ${semanticColors.focusRing}`,
+      outlineOffset: '2px',
     } as React.CSSProperties,
 
     disabled: {

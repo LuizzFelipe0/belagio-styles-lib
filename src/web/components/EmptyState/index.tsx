@@ -1,20 +1,25 @@
 import React from 'react'
 import { emptyStateStyles } from './styles'
 
-export interface EmptyStateProps {
+export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   title: React.ReactNode
   description?: React.ReactNode
   action?: React.ReactNode
-  className?: string
-  style?: React.CSSProperties
+  secondaryAction?: React.ReactNode
+  icon?: React.ReactNode
+  size?: 'compact' | 'default'
+  headingLevel?: 'h2' | 'h3'
 }
 
-export function EmptyState({ title, description, action, className, style }: EmptyStateProps) {
+export function EmptyState({ title, description, action, secondaryAction, icon, size = 'default', headingLevel = 'h2', style, ...props }: EmptyStateProps) {
+  const Heading = headingLevel
   return (
-    <section className={className} style={emptyStateStyles.root(style)}>
-      <h2 style={emptyStateStyles.title}>{title}</h2>
+    <section {...props} style={emptyStateStyles.root({ ...(size === 'compact' && { padding: '0.8rem' }), ...style })}>
+      {icon && <div aria-hidden="true">{icon}</div>}
+      <Heading style={emptyStateStyles.title}>{title}</Heading>
       {description && <p style={emptyStateStyles.description}>{description}</p>}
       {action}
+      {secondaryAction}
     </section>
   )
 }

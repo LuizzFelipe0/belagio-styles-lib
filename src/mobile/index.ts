@@ -1,8 +1,11 @@
 export { AddButton, Button, DeleteButton, UpdateButton, type ButtonProps } from './components/Button'
+export { Badge, type BadgeProps, type BadgeTone } from './components/Badge'
 export { Card, type CardProps } from './components/Card'
+export { Checkbox, type CheckboxProps } from './components/Checkbox'
 export { EmailInput, Input, PasswordInput, SearchInput, type InputProps } from './components/Input'
 export { Alert, type AlertProps, type AlertTone } from './components/Alert'
 export { Dialog, type DialogProps } from './components/Dialog'
+export { Drawer, type DrawerProps } from './components/Drawer'
 export {
   DropdownCheckbox,
   type DropdownCheckboxProps,

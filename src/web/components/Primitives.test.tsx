@@ -11,6 +11,25 @@ import { Input } from './Input'
 import { Select } from './Select'
 
 describe('form controls and shared primitives', () => {
+  it('preserves child IDs and exposes localized required text', () => {
+    render(<FormField label="Name" required requiredText="obrigatório" description="Shown publicly"><Input id="name-field" aria-describedby="external-hint" /></FormField>)
+    const control = screen.getByRole('textbox', { name: /Name/ })
+    expect(control).toHaveAttribute('id', 'name-field')
+    expect(control.getAttribute('aria-describedby')).toContain('external-hint')
+    expect(screen.getByText(/obrigatório/)).toBeInTheDocument()
+  })
+
+  it('associates internal labels and disabled Select options', () => {
+    render(<><Input label="Search" /><Select label="Category" options={[{ value: 'a', label: 'A', disabled: true }]} /></>)
+    expect(screen.getByRole('textbox', { name: 'Search' })).toHaveAttribute('id')
+    expect(screen.getByRole('combobox', { name: 'Category' })).toHaveAttribute('id')
+    expect(screen.getByRole('option', { name: 'A' })).toBeDisabled()
+  })
+
+  it('lets the consumer opt into EmptyState status semantics', () => {
+    render(<EmptyState role="status" title="No results" description="Try again" size="compact" />)
+    expect(screen.getByRole('status')).toHaveTextContent('No results')
+  })
   it('connects FormField label, description, required state and error to a control', () => {
     render(
       <FormField label="Email" description="Used for updates" required error="Enter a valid email">
@@ -100,7 +119,7 @@ describe('form controls and shared primitives', () => {
     fireEvent.click(opener)
     expect(screen.getByRole('dialog')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Close dialog' })).toHaveFocus()
-    expect(screen.getByRole('button', { name: 'Close dialog' })).toHaveStyle({ color: '#000000', border: '1px solid #000000' })
+    expect(screen.getByRole('button', { name: 'Close dialog' })).toHaveStyle({ color: 'var(--belagio-color-text, #000000)', border: '1px solid var(--belagio-color-text, #000000)' })
     fireEvent.keyDown(document, { key: 'Tab', shiftKey: true })
     expect(screen.getByRole('button', { name: 'Continue' })).toHaveFocus()
     fireEvent.keyDown(document, { key: 'Escape' })

@@ -1,12 +1,16 @@
 // Components
 export type { ButtonProps } from './components/Button'
 export { AddButton, Button, DeleteButton, UpdateButton } from './components/Button'
+export type { BadgeProps, BadgeTone } from './components/Badge'
+export { Badge } from './components/Badge'
 
 export type { InfoButtonProps } from './components/InfoButton'
 export { InfoButton } from './components/InfoButton'
 
 export type { CardProps } from './components/Card'
 export { Card } from './components/Card'
+export type { CheckboxProps } from './components/Checkbox'
+export { Checkbox } from './components/Checkbox'
 
 export type {
   DropdownCheckboxOption,
@@ -30,8 +34,10 @@ export { Stepper } from './components/Stepper'
 export type { ProgressProps } from './components/Progress'
 export { Progress } from './components/Progress'
 
-export type { DialogProps } from './components/Dialog'
+export type { DialogProps, DialogRegion } from './components/Dialog'
 export { Dialog } from './components/Dialog'
+export type { DrawerProps } from './components/Drawer'
+export { Drawer } from './components/Drawer'
 
 export type { EmptyStateProps } from './components/EmptyState'
 export { EmptyState } from './components/EmptyState'
