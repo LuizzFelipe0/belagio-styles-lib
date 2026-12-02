@@ -131,6 +131,14 @@ Semantic colors are exported as `semanticColors` and used by the common controls
 
 `Progress` also accepts `--belagio-progress-fill` and `--belagio-progress-track` for its green fill and gray track.
 
+### Theme and composition
+
+Web themes use scoped CSS variables on an ancestor. The default palette remains the fallback. Additional semantic variables include `--belagio-color-on-primary`, `--belagio-color-secondary`, `--belagio-color-on-secondary`, `--belagio-color-on-success`, `--belagio-color-secondary-text`, `--belagio-color-tertiary-text`, `--belagio-color-muted-surface`, `--belagio-color-focus-ring` and `--belagio-color-backdrop`. Set foreground variables together with action colors to keep text readable. The preview shows a second theme without global overrides.
+
+`Button` forwards native button attributes, events and refs. It supports `secondary`, icon slots, `fullWidth`, and `loadingText`; loading disables activation. `Card` accepts native div attributes, refs, React nodes for title and description, and action/footer slots. A clickable Card supports Enter and Space. Put interactive child controls in `headerActions` or `footer` so they remain outside its clickable region.
+
+`Dialog` preserves Escape and close-button behavior and keeps backdrop dismissal opt-in. Use `size`, `maxWidth`, `maxHeight`, `scrollable`, `footer`, `headerActions`, `showCloseButton`, and `styles` to customize its public regions. For example, `styles={{ backdrop: { backgroundColor: 'rgba(0,0,0,.6)' }, body: { padding: 16 } }}`. It traps focus, restores it on close and locks document scrolling while open. React Native has corresponding semantic props and uses native view styles; HTML attributes and CSS variables apply only on Web.
+
 ## Development
 
 ### Source layout

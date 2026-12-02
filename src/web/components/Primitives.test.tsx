@@ -100,7 +100,7 @@ describe('form controls and shared primitives', () => {
     fireEvent.click(opener)
     expect(screen.getByRole('dialog')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Close dialog' })).toHaveFocus()
-    expect(screen.getByRole('button', { name: 'Close dialog' })).toHaveStyle({ color: '#000000', border: '1px solid #000000' })
+    expect(screen.getByRole('button', { name: 'Close dialog' })).toHaveStyle({ color: 'var(--belagio-color-text, #000000)', border: '1px solid var(--belagio-color-text, #000000)' })
     fireEvent.keyDown(document, { key: 'Tab', shiftKey: true })
     expect(screen.getByRole('button', { name: 'Continue' })).toHaveFocus()
     fireEvent.keyDown(document, { key: 'Escape' })

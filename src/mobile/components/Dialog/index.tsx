@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from 'react-native'
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native'
 import { Content } from '../../internal/Content'
 import { useMobileTheme } from '../../theme'
 import { styles } from './styles'
 
 export interface DialogProps {
+  id?: string
   open: boolean
   onClose: () => void
   title: ReactNode
@@ -12,26 +13,46 @@ export interface DialogProps {
   description?: ReactNode
   closeLabel?: string
   closeButtonColor?: string
+  size?: 'sm' | 'md' | 'lg'
+  scrollable?: boolean
+  footer?: ReactNode
+  headerActions?: ReactNode
+  showCloseButton?: boolean
+  closeOnBackdropClick?: boolean
+  closeOnEscape?: boolean
+  style?: ViewStyle
 }
 
-export function Dialog({ open, onClose, title, children, description, closeLabel = 'Close dialog', closeButtonColor }: DialogProps) {
+export function Dialog({
+  id, open, onClose, title, children, description, closeLabel = 'Close dialog',
+  closeButtonColor, size = 'md', scrollable = true, footer, headerActions,
+  showCloseButton = true, closeOnBackdropClick = false, closeOnEscape = true, style,
+}: DialogProps) {
   const { colors } = useMobileTheme()
   if (!open) return null
+  const body = <Content>{children}</Content>
   return (
-    <Modal transparent visible animationType="fade" onRequestClose={onClose}>
+    <Modal transparent visible animationType="fade" onRequestClose={closeOnEscape ? onClose : () => undefined}>
       <View style={styles.backdrop}>
-        <KeyboardAvoidingView style={styles.center} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          <View accessibilityViewIsModal onAccessibilityEscape={onClose} style={[styles.panel, { backgroundColor: colors.surface }]}>
+        <Pressable
+          testID="dialog-backdrop"
+          accessibilityLabel={closeOnBackdropClick ? closeLabel : undefined}
+          onPress={closeOnBackdropClick ? onClose : undefined}
+          style={StyleSheet.absoluteFill}
+        />
+        <KeyboardAvoidingView style={styles.center} behavior={Platform.OS === 'ios' ? 'padding' : undefined} pointerEvents="box-none">
+          <View nativeID={id} accessibilityViewIsModal onAccessibilityEscape={closeOnEscape ? onClose : undefined}
+            style={[styles.panel, { backgroundColor: colors.surface, width: '100%', maxWidth: { sm: 320, md: 480, lg: 720 }[size] }, style]}>
             <View style={styles.header}>
               <Content accessibilityRole="header" style={styles.title}>{title}</Content>
-              <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={styles.close}>
+              {headerActions}
+              {showCloseButton && <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={styles.close}>
                 <Text style={{ color: closeButtonColor ?? colors.text, fontSize: 24 }}>×</Text>
-              </Pressable>
+              </Pressable>}
             </View>
             {description != null && <Content>{description}</Content>}
-            <ScrollView keyboardShouldPersistTaps="handled">
-              <Content>{children}</Content>
-            </ScrollView>
+            {scrollable ? <ScrollView keyboardShouldPersistTaps="handled">{body}</ScrollView> : <View>{body}</View>}
+            {footer != null && <View>{footer}</View>}
           </View>
         </KeyboardAvoidingView>
       </View>

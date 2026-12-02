@@ -16,7 +16,7 @@ export const selectStyles = {
     fontFamily: tokens.typography.fontFamily,
     fontWeight: tokens.typography.weightBold,
     fontSize:   tokens.typography.sizeSm,
-    color:      tokens.colors.textSecondary,
+    color:      semanticColors.secondaryText,
     userSelect: 'none',
   } as React.CSSProperties,
 
@@ -56,17 +56,19 @@ export const selectStyles = {
 
   states: {
     hovered: {
-      borderColor: tokens.colors.textTertiary,
+      borderColor: semanticColors.tertiaryText,
     } as React.CSSProperties,
 
     focused: {
-      borderColor: tokens.colors.textPrimary,
+      borderColor: semanticColors.focusRing,
+      outline: `2px solid ${semanticColors.focusRing}`,
+      outlineOffset: '2px',
     } as React.CSSProperties,
 
     disabled: {
       opacity:         0.4,
       cursor:          'not-allowed',
-      backgroundColor: tokens.colors.backgroundSecondary,
+      backgroundColor: semanticColors.mutedSurface,
     } as React.CSSProperties,
   },
 

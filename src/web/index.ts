@@ -30,7 +30,7 @@ export { Stepper } from './components/Stepper'
 export type { ProgressProps } from './components/Progress'
 export { Progress } from './components/Progress'
 
-export type { DialogProps } from './components/Dialog'
+export type { DialogProps, DialogRegion } from './components/Dialog'
 export { Dialog } from './components/Dialog'
 
 export type { EmptyStateProps } from './components/EmptyState'

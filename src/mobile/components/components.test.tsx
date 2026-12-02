@@ -16,6 +16,17 @@ it('dismisses a native dialog through Android back and the close button', () => 
   expect(screen.queryByText('Body')).toBeNull()
 })
 
+it('keeps native backdrop dismissal optional and renders dialog composition', () => {
+  const close = jest.fn()
+  const { rerender } = render(<Dialog open onClose={close} title="Audit" footer={<Text>Done</Text>} showCloseButton={false}>Body</Dialog>)
+  fireEvent.press(screen.getByTestId('dialog-backdrop'))
+  expect(close).not.toHaveBeenCalled()
+  expect(screen.getByText('Done')).toBeOnTheScreen()
+  rerender(<Dialog open onClose={close} title="Audit" closeOnBackdropClick>Body</Dialog>)
+  fireEvent.press(screen.getByTestId('dialog-backdrop'))
+  expect(close).toHaveBeenCalledTimes(1)
+})
+
 it('opens information on touch and dismisses an alert', () => {
   const close = jest.fn()
   render(<>

@@ -50,6 +50,25 @@ export default function App() {
 
       <div style={layout.page}>
         <h1 style={layout.pageTitle}>belagio-styles-lib</h1>
+        <Section title="Scoped consumer theme">
+          <div style={{
+            padding: 24, background: '#f1ede7',
+            '--belagio-color-primary': '#0b0b0c',
+            '--belagio-color-on-primary': '#ffffff',
+            '--belagio-color-secondary': '#eae5dc',
+            '--belagio-color-on-secondary': '#0b0b0c',
+            '--belagio-color-surface': '#ffffff',
+            '--belagio-color-text': '#0b0b0c',
+            '--belagio-color-secondary-text': '#625f59',
+            '--belagio-color-border': '#d7d1c8',
+            '--belagio-color-focus-ring': '#536a1c',
+          } as React.CSSProperties}>
+            <Button leftIcon="+">Primary</Button>{' '}
+            <Button variant="secondary">Secondary</Button>{' '}
+            <Button variant="ghost" loading loadingText="Working">Continue</Button>
+            <Card title="Themed card" description="Uses the same public component." style={{ marginTop: 16 }} />
+          </div>
+        </Section>
         <p style={layout.subtitle}>Typescript Styles Library · Montserrat Bold · CSS-in-JS</p>
 
         {sidebarOpen && (

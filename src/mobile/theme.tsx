@@ -3,6 +3,7 @@ import { colors } from '../shared/tokens/colors'
 
 const defaultColors = {
   primary: colors.blue,
+  secondary: colors.surface,
   error: colors.red,
   success: colors.green,
   warning: colors.orange,
@@ -11,6 +12,19 @@ const defaultColors = {
   text: colors.textPrimary,
   secondaryText: colors.textSecondary,
   onColor: colors.textOnColor,
+  onPrimary: colors.textOnColor,
+  onSecondary: colors.textPrimary,
+  onSuccess: colors.textPrimary,
+  onError: colors.textOnColor,
+  focusRing: colors.blue,
+  background: '#ffffff',
+  mutedSurface: '#f6f8fe',
+  separator: colors.separator,
+  tertiaryText: '#8994a7',
+  disabledText: '#8e99ad',
+  info: colors.blue,
+  onInfo: colors.textOnColor,
+  onWarning: colors.textPrimary,
 }
 
 type ThemeColors = Record<keyof typeof defaultColors, string>
