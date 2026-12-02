@@ -1,0 +1,49 @@
+Belagio Styles Lib Proprietary License
+
+Copyright (c) 2026 Luiz Felipe Canário Costa and Gabriel João Carius Cantú.
+All rights reserved.
+
+1. Scope and reserved rights
+
+This license applies only to the original Belagio Styles Lib code and materials
+owned by the copyright holders named above (the "Library"). The Library is
+proprietary. Except for permissions expressly granted by the copyright holders
+in writing or stated below, no permission is granted to use, reproduce, modify,
+publish, distribute, sublicense, sell, or create derivative works from the
+Library. Possession of source code or an npm package does not itself grant
+those rights.
+
+2. Authorized products and redistribution
+
+The copyright holders may use, copy, modify, incorporate, build, distribute,
+and redistribute the Library, in source or compiled form, within or alongside
+products the copyright holders authorize, including Disk-Ressurect. A person
+or entity acting for the copyright holders may perform those acts only within
+the scope of the copyright holders' written authorization. This permission
+does not grant the general public a right to redistribute the Library as a
+standalone package or as part of an unauthorized product.
+
+Recipients of an official authorized product may install and run the Library
+as incorporated in that product, under the applicable product terms. This
+does not grant a separate right to extract, modify, or redistribute the
+Library. Any other permissions previously granted in a separate written
+agreement continue under that agreement's terms.
+
+3. Third-party materials and statutory rights
+
+This license does not relicense third-party software, fonts, or other
+materials. Their separate copyright notices and license terms remain in
+force, including rights those terms grant directly to recipients. Preserve
+applicable notices when distributing an authorized product. Nothing in this
+license limits rights or remedies that applicable law does not permit to be
+excluded or limited, or permissions expressly granted by law.
+
+4. Warranty and liability
+
+To the maximum extent permitted by applicable law, the Library is provided
+"AS IS" without warranties of any kind, express or implied, including
+merchantability, fitness for a particular purpose, and non-infringement. To
+the maximum extent permitted by applicable law, the copyright holders are not
+liable for damages arising from use of or inability to use the Library. This
+section does not exclude a warranty, liability, or remedy that applicable law
+does not permit to be excluded.

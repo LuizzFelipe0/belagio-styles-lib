@@ -1,0 +1,20 @@
+Third-party distribution notes
+
+The Belagio Styles Lib npm package contains the Library's compiled code and
+declarations. Its React, React DOM, and React Native dependencies are peers:
+their code is not included in this package. A product that redistributes those
+dependencies must retain their applicable license notices. React and React
+Native are licensed under MIT by Meta Platforms, Inc. and affiliates; consult
+the license files of the exact installed versions. Upstream references:
+React/React DOM: https://github.com/facebook/react/blob/main/LICENSE
+React Native: https://github.com/facebook/react-native/blob/main/packages/react-native/LICENSE
+
+The Web library loads Montserrat through Google Fonts at runtime. No font file
+is included in the Belagio package. Montserrat is distributed under the SIL
+Open Font License 1.1. If a product later bundles or self-hosts the font, it
+must include the applicable copyright notice and OFL license with the font.
+Montserrat OFL: https://github.com/google/fonts/blob/main/ofl/montserrat/OFL.txt
+
+Build and test tools in devDependencies are not distributed in this package.
+The proprietary Belagio license does not replace any third-party license or
+restrict rights directly granted by those licenses.
