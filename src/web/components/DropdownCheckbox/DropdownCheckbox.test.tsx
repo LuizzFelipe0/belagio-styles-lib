@@ -14,11 +14,15 @@ describe('DropdownCheckbox', () => {
     const options = [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }, { value: 'locked', label: 'Locked', disabled: true }]
     render(<DropdownCheckbox options={options} defaultValue={['locked', 'off-page']} onChange={onChange} selectAll selectAllLabel="All" clearLabel="Clear enabled" />)
     fireEvent.click(screen.getByRole('button', { name: /Locked/ }))
+    expect(screen.queryByRole('button', { name: 'Clear enabled' })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('checkbox', { name: 'All' }))
     expect(onChange).toHaveBeenCalledTimes(1)
     expect(onChange).toHaveBeenLastCalledWith(['locked', 'off-page', 'a', 'b'])
-    fireEvent.click(screen.getByRole('button', { name: 'Clear enabled' }))
+    const clearAction = screen.getByRole('button', { name: 'Clear enabled' })
+    expect(clearAction).toHaveStyle({ width: 'auto', background: 'transparent' })
+    fireEvent.click(clearAction)
     expect(onChange).toHaveBeenLastCalledWith(['locked', 'off-page'])
+    expect(screen.queryByRole('button', { name: 'Clear enabled' })).not.toBeInTheDocument()
   })
   it('opens the options panel and shows the placeholder when nothing is selected', () => {
     render(<DropdownCheckbox options={options} aria-label="Teams" />)

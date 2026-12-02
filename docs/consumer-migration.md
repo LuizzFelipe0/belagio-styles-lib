@@ -1,6 +1,6 @@
 # Disk-Ressurect consumer migration assessment
 
-This is a future migration plan. Disk-Ressurect was inspected read-only and its pinned dependency was not changed. Validate its current branch and package revision again before applying any item. The source inspection used the local frontend checkout and the Belagio library branch `feature/design-system-foundations`.
+This began as a future migration plan. Disk-Ressurect was inspected read-only; its local file dependency was not changed in the original checkout. Validate its current branch and installed package revision again before applying any item. The source inspection used the local frontend checkout and the Belagio library branch `feature/design-system-foundations`.
 
 | Consumer file or component | Current workaround | Belagio contract and proposed migration | Compatibility and regression check |
 | --- | --- | --- | --- |
@@ -22,6 +22,12 @@ The preview demonstrates the public contracts with generic data. It does not rep
 
 ## Impact and validation boundaries
 
-No consumer code was changed, so the **measured reduction is zero lines**. The expected reduction is qualitative: `ActionButton` styling, Dialog DOM selectors/backdrop handling, repeated checkbox styling, and presentation logic in the workflow stepper may shrink. No numerical estimate is asserted until a consumer migration diff is measured. `RecoveryTree`, `RecoveryStatusPanel` orchestration, routing, IPC, source/destination validation and recovery integrity interpretation remain app code.
+No code in the original consumer checkout was changed, so the **measured reduction there is zero lines**. The expected reduction is qualitative: `ActionButton` styling, Dialog DOM selectors/backdrop handling, repeated checkbox styling, and presentation logic in the workflow stepper may shrink. No numerical estimate is asserted until a consumer migration diff is measured. `RecoveryTree`, `RecoveryStatusPanel` orchestration, routing, IPC, source/destination validation and recovery integrity interpretation remain app code.
 
-The consumer's pinned revision should be upgraded in a separate branch after Belagio is reviewed and released. Migrate one presentation surface at a time and run its frontend tests, TypeScript build, Electron packaged smoke test, keyboard checks and visual comparison. Do not update the pinned dependency during this library initiative.
+The consumer's local file dependency should be refreshed in a separate branch after Belagio is reviewed and released. Migrate one presentation surface at a time and run its frontend tests, TypeScript build, Electron packaged smoke test, keyboard checks and visual comparison. Do not update the original checkout dependency during this isolated library check.
+
+## Isolated integration check (2026-12-02)
+
+The original Disk-Ressurect checkout was read-only in this session. Its installed `belagio-styles-lib` copy was older than this branch, so an isolated copy of the consumer frontend was refreshed from the local library distribution. With no source migration, its TypeScript/Vite build and 93 frontend tests passed. In the isolated copy, `DiskAuditOverlay` now uses public Dialog region styles and `closeOnBackdropClick` instead of private DOM selectors, and `RecoveryStatusPanel` marks an unknown total as indeterminate while retaining its explanatory text. The TypeScript/Vite build and 94 frontend tests then passed. A patch was checked against clean copies of the four edited files. Neither the original consumer checkout nor its package lock was changed by these edits.
+
+This verifies source compatibility and the two targeted component contracts in the copied frontend, not a packaged Electron runtime or a visual browser smoke test. The local checkbox multiselect has no production JSX usages in the inspected frontend, while the RecoveryPage uses the library DropdownCheckbox directly; remove that legacy component only after the consumer's normal review. Apply the checked patch to the original checkout when it is writable, refresh its local file dependency, and run its build and tests again there. No source-disk, recovery, or Electron behavior was exercised.

@@ -153,10 +153,10 @@ export const DropdownCheckbox = ({
         hidden={!open}
         style={{ ...getDropdownPanelStyle(open), maxHeight: maxPanelHeight ?? dropdownCheckboxStyles.panel.maxHeight }}
       >
-        {selectAll && enabledOptions.length > 0 && <>
+        {selectAll && enabledOptions.length > 0 && <div style={dropdownCheckboxStyles.actions}>
           <Checkbox label={selectAllLabel} checked={allSelected} indeterminate={someSelected} onChange={checked => checked ? selectEnabled() : clearEnabled()} />
-          <button type="button" disabled={enabledSelected.length === 0} onClick={clearEnabled}>{clearLabel}</button>
-        </>}
+          {enabledSelected.length > 0 && <button type="button" style={dropdownCheckboxStyles.clearAction} onClick={clearEnabled}>{clearLabel}</button>}
+        </div>}
         {options.length === 0 && <span>{emptyLabel}</span>}
         {options.map((option) => (
           <div

@@ -114,6 +114,29 @@ export const dropdownCheckboxStyles = {
     boxShadow: '0 4px 16px rgba(0, 0, 0, 0.12)',
   } as React.CSSProperties,
 
+  actions: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: tokens.spacing['2'],
+    padding: `${tokens.spacing['1']} ${tokens.spacing['3']}`,
+    borderBottom: `1px solid ${semanticColors.separator}`,
+  } as React.CSSProperties,
+
+  clearAction: {
+    alignSelf: 'center',
+    width: 'auto',
+    border: 0,
+    background: 'transparent',
+    color: semanticColors.secondaryText,
+    fontFamily: tokens.typography.fontFamily,
+    fontSize: tokens.typography.sizeSm,
+    textDecoration: 'underline',
+    cursor: 'pointer',
+    padding: tokens.spacing['1'],
+  } as React.CSSProperties,
+
   option: {
     display: 'flex',
     alignItems: 'center',
